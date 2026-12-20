@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="cobalt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PasswordManager — Offline Android Vault</title>
+  <meta name="description" content="PasswordManager is a free, open-source Android vault for logins, offline passkeys, API keys, and 2FA codes. Encrypted on-device with zero internet permission.">
+  <meta name="author" content="Kam3leoN">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="PasswordManager Android Vault">
+        <img src="logo.svg" alt="">
+        <span>PasswordManager<small>Android Vault</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#offline">Why Offline</a>
+        <a href="#security">Security</a>
+        <a href="#whats-new">What's New</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn mobile-nav" type="button" id="menuBtn" aria-expanded="false">Menu</button>
+        <button class="icon-btn" type="button" id="themeBtn">Style</button>
+        <a class="icon-btn" href="https://github.com/Kam3leoN/PasswordManager" rel="noreferrer">GitHub</a>
+        <a class="btn btn-primary" href="#install">Install</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" id="top">
+      <div>
+        <h1>Your passwords belong on your phone. Nowhere else.</h1>
+        <p class="lead">PasswordManager is a free, open-source Android vault for logins, offline passkeys, developer API keys, and 2FA codes. Everything stays encrypted with Android Keystore, SQLCipher, and native autofill — with zero internet permission.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Kam3leoN/PasswordManager/releases/download/v1.9.0/PasswordManager-1.9.0.apk">Download APK (v1.9.0)</a>
+          <a class="btn" href="https://github.com/Kam3leoN/PasswordManager/releases">GitHub Releases</a>
+          <button class="btn" type="button" id="qrBtn">QR</button>
+        </div>
+        <div class="meta-row">
+          <a href="#whats-new">New in v1.9.0</a>
+          <span>0 internet permissions</span>
+          <span>Android 7.0–16</span>
+          <span>15.3 MB APK</span>
+          <span>Apache-2.0</span>
+          <a href="https://github.com/Kam3leoN/PasswordManager">Audit on GitHub</a>
+        </div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Interactive PasswordManager preview">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><span>0 NET</span></div>
+            <div class="phone-appbar"><strong>PasswordManager</strong><span>⚙</span></div>
+            <div class="phone-body" id="phoneBody"></div>
+            <div class="phone-tabs" role="tablist">
+              <button type="button" role="tab" data-tab="home" aria-selected="true">Home</button>
+              <button type="button" role="tab" data-tab="autofill" aria-selected="false">Autofill</button>
+              <button type="button" role="tab" data-tab="generator" aria-selected="false">Generator</button>
+              <button type="button" role="tab" data-tab="keys" aria-selected="false">2FA &amp; Keys</button>
+            </div>
+          </div>
+        </div>
+        <div class="palettes" aria-label="Material You palettes">
+          <button type="button" data-palette="cobalt" title="Vault Cobalt" style="background:#1f4fd6"></button>
+          <button type="button" data-palette="emerald" title="Emerald Enclave" style="background:#0f8a4b"></button>
+          <button type="button" data-palette="iris" title="Pixel Iris" style="background:#6b4dff"></button>
+          <button type="button" data-palette="clay" title="Solar Clay" style="background:#c45c26"></button>
+          <button type="button" data-palette="cyan" title="Glacier Cyan" style="background:#0e7490"></button>
+        </div>
+        <p class="muted" style="text-align:center;margin-top:0.5rem">Interactive preview. Switch tabs or pick a palette.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features">
+      <h2>Designed for Android. Built for daily speed.</h2>
+      <p class="lead">Every workflow stays native and offline, backed by Android Keystore hardware and system autofill.</p>
+      <div class="grid-2" style="margin-top:1.5rem">
+        <article class="feature">
+          <h3>Fill logins straight from biometrics, never the clipboard</h3>
+          <p class="muted">Set PasswordManager as your Android Autofill and Passkey provider. Unlock with biometrics or a local key file to fill 2-step logins, split 6-box 2FA codes, and passkeys from keyboard chips.</p>
+        </article>
+        <article class="feature">
+          <h3>Dual vault and built-in 2FA</h3>
+          <p class="muted">Keep personal web logins isolated from production API tokens, paired with an offline TOTP authenticator and CameraX QR scanner.</p>
+        </article>
+        <article class="feature">
+          <h3>Folders and sort modes</h3>
+          <p class="muted">Domain-isolated categories, pinned favorites, and manual reordering stay on device.</p>
+        </article>
+        <article class="feature">
+          <h3>Screen privacy and auto-lock</h3>
+          <p class="muted"><code>FLAG_SECURE</code> blocks captures with theme-matched recents, while <code>HIDE_OVERLAY_WINDOWS</code> stops tapjacking.</p>
+          <button class="chip" type="button" id="secureToggle" aria-pressed="true">FLAG_SECURE on</button>
+        </article>
+        <article class="feature">
+          <h3>Offline health audit and Trash</h3>
+          <p class="muted">PasswordManager scores password strength and flags reused logins on-device through an ephemeral zero-plaintext HMAC cache. Deleted entries stay in Trash until you purge them.</p>
+        </article>
+        <article class="feature">
+          <h3>SQLCipher vault and encrypted metadata</h3>
+          <p class="muted">The Room database is sealed with SQLCipher. Titles, usernames, URLs, categories, and passkey labels are encrypted at rest.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="offline">
+      <h2>Cloud vaults protect servers. PasswordManager removes the server.</h2>
+      <p class="lead">Because the APK never requests network access, your vault cannot leave the phone over the wire.</p>
+      <div class="grid-2" style="margin:1.5rem 0">
+        <article class="feature"><h3>Zero network sockets</h3><p class="muted">No INTERNET permission in AndroidManifest.xml, enforced by the Linux kernel.</p></article>
+        <article class="feature"><h3>No account or paywall</h3><p class="muted">Open the app, create a local vault, and start storing credentials right away.</p></article>
+        <article class="feature"><h3>Zero telemetry SDKs</h3><p class="muted">No analytics libraries, crash uploaders, or third-party trackers in the APK or on this site.</p></article>
+        <article class="feature"><h3>Offline migration</h3><p class="muted">Import Bitwarden JSON, KeePass KDBX, AliasVault archives, or CSV exports on the phone.</p></article>
+      </div>
+      <table>
+        <thead><tr><th>Capability</th><th>PasswordManager</th><th>Cloud password managers</th></tr></thead>
+        <tbody>
+          <tr><th>Android INTERNET permission</th><td>Absent. Denied at the Linux kernel sandbox.</td><td>Required for vault sync and telemetry</td></tr>
+          <tr><th>Remote server breach surface</th><td>None. Encrypted local SQLCipher database only.</td><td>Centralized cloud servers and sync APIs</td></tr>
+          <tr><th>Accounts and subscriptions</th><td>None. Free and open source under Apache-2.0.</td><td>Account required; paid tiers common</td></tr>
+          <tr><th>Hardware encryption, Autofill and Passkeys</th><td>SQLCipher, AES-256-GCM, Argon2id, Android Keystore, Autofill, and offline Passkeys.</td><td>Varies by subscription and platform</td></tr>
+          <tr><th>Built-in 2FA TOTP and API Key vault</th><td>Included offline with CameraX QR scanning.</td><td>Often paywalled or split into a separate app</td></tr>
+          <tr><th>Device migration and backups</th><td>Standalone encrypted backup files and local key file unlock you control.</td><td>Tied to vendor cloud availability</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2" style="margin-top:1.5rem">
+        <article class="feature">
+          <h3>PasswordManager is the right fit if…</h3>
+          <ul>
+            <li>You want logins, offline passkeys, API tokens, and 2FA codes in one offline Android vault.</li>
+            <li>You prefer encrypted local backups over third-party sync servers.</li>
+            <li>You want source you can inspect on GitHub.</li>
+          </ul>
+        </article>
+        <article class="feature">
+          <h3>Use another tool if…</h3>
+          <ul>
+            <li>You need automatic cloud sync across Windows, macOS, and iOS.</li>
+            <li>You already standardize on desktop KeePass <code>.kdbx</code> files across multiple computers.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="security">
+      <h2>Verified by the Linux kernel and hardware silicon.</h2>
+      <p class="lead">Inspect the Android manifest or compile the APK from Apache-2.0 source.</p>
+      <div class="grid-2" style="margin-top:1.5rem">
+        <div>
+          <p class="muted">AndroidManifest.xml · 0 sockets</p>
+          <pre>&lt;uses-permission android:name="android.permission.USE_BIOMETRIC" /&gt;
+&lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+&lt;uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" /&gt;
+
+&lt;!-- 0 INTERNET or NETWORK permissions --&gt;</pre>
+        </div>
+        <div>
+          <p class="muted">Build from source with Gradle</p>
+          <pre>git clone https://github.com/Kam3leoN/PasswordManager.git
+cd PasswordManager
+./gradlew testDebugUnitTest
+./gradlew assembleRelease</pre>
+          <div class="cta-row">
+            <a class="btn" href="https://github.com/Kam3leoN/PasswordManager">Inspect source on GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="grid-5" style="margin-top:1.5rem">
+        <article class="card"><strong>01</strong><p>Argon2id passphrase</p></article>
+        <article class="card"><strong>02</strong><p>Keystore StrongBox / TEE</p></article>
+        <article class="card"><strong>03</strong><p>AES-256-GCM unique IV</p></article>
+        <article class="card"><strong>04</strong><p>SQLCipher vault</p></article>
+        <article class="card"><strong>05</strong><p>Room v9 · 0 sockets</p></article>
+      </div>
+      <div class="grid-2" style="margin-top:1rem">
+        <article class="feature"><h3>AES-256-GCM authenticated encryption</h3><p class="muted">Each login, API token, TOTP secret, note, and passkey is sealed with AES-256-GCM and a fresh random IV.</p></article>
+        <article class="feature"><h3>Android Keystore hardware keys</h3><p class="muted">The vault master key is generated inside StrongBox or TEE and never exits in plaintext.</p></article>
+        <article class="feature"><h3>Argon2id master key derivation</h3><p class="muted">New Master Password, Local Key File, and recovery verifiers use Argon2id. Legacy PBKDF2 still unlocks, then upgrades. Lockout persists across reboots.</p></article>
+        <article class="feature"><h3>Offline backups and import</h3><p class="muted">Export a standalone AES-256-GCM backup, including app preferences. Import Bitwarden JSON, KeePass KDBX, or CSV files locally.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="whats-new">
+      <h2>What's new in v1.9.0</h2>
+      <p class="lead">SQLCipher vault, encrypted metadata, Argon2id, and KAMPM recovery keys · 15.3 MB signed APK</p>
+      <div class="grid-2" style="margin-top:1.5rem">
+        <article class="feature"><h3>SQLCipher and encrypted metadata</h3><p class="muted">The full database is encrypted. Titles, usernames, URLs, categories, and passkey labels no longer sit in plaintext columns.</p></article>
+        <article class="feature"><h3>Argon2id verifiers</h3><p class="muted">New master passwords, key files, recovery keys, and backups use Argon2id. Older PBKDF2 vaults still unlock and then upgrade.</p></article>
+        <article class="feature"><h3>Local key file unlock</h3><p class="muted">Unlock without typing. Pick a 512-bit <code>passwordmanager</code> key file or any local file such as <code>.keyx</code>.</p></article>
+        <article class="feature"><h3>Offline passkeys and backups</h3><p class="muted">Android 14+ Credential Manager passkeys, Bitwarden JSON import, and encrypted backups that keep settings.</p></article>
+      </div>
+      <article class="panel" style="margin-top:1.5rem">
+        <h3>Prefix-agnostic recovery key</h3>
+        <p class="muted">Enter the emergency key with or without <code>KAMPM-</code>, hyphens, or uppercase letters. PasswordManager normalizes it offline.</p>
+        <div class="chip-row">
+          <button class="chip" type="button" data-recovery="spaces">Lowercase + spaces</button>
+          <button class="chip" type="button" data-recovery="prefix">With KAMPM- prefix</button>
+          <button class="chip" type="button" data-recovery="raw">Raw 16 chars</button>
+        </div>
+        <p><label>Sample recovery key<br><input id="recoveryInput" value="abcd efgh 1234 5678" style="width:min(100%,22rem);padding:0.5rem;border-radius:0.6rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label></p>
+        <p>Normalized key<br><strong id="recoveryOut">KAMPM-ABCD-EFGH-1234-5678</strong></p>
+      </article>
+    </section>
+
+    <section class="wrap section faq" id="faq">
+      <h2>Frequently asked questions</h2>
+      <p class="lead">Clear answers on offline verification, cryptography, autofill, and recovery.</p>
+      <div class="chip-row faq-filters">
+        <button type="button" data-faq="all" aria-pressed="true">All questions</button>
+        <button type="button" data-faq="privacy" aria-pressed="false">Privacy and offline</button>
+        <button type="button" data-faq="daily" aria-pressed="false">Daily use</button>
+        <button type="button" data-faq="backup" aria-pressed="false">Backups and recovery</button>
+      </div>
+      <details data-faq="privacy"><summary>How do I know PasswordManager is really 100% offline?</summary><p>PasswordManager declares zero internet permissions in AndroidManifest.xml. Android enforces this at the Linux kernel sandbox level. You can inspect the manifest on GitHub.</p></details>
+      <details data-faq="daily"><summary>Does PasswordManager support native Android Autofill?</summary><p>Yes. Set PasswordManager as your Android Autofill and Android 14+ Credential Manager provider. Unlock with biometrics or a local key file to fill logins, 2-step flows, split 6-box 2FA codes, and offline ES256 passkeys.</p></details>
+      <details data-faq="privacy"><summary>What cryptographic standards protect my vault?</summary><p>SQLCipher encrypts the Room v9 database. Secrets and metadata use AES-256-GCM with a fresh IV. Android Keystore holds the master key in StrongBox or TEE. New verifiers use Argon2id with persisted exponential lockout.</p></details>
+      <details data-faq="daily"><summary>What is FLAG_SECURE and how does it protect my screen?</summary><p>PasswordManager sets FLAG_SECURE on vault screens and enables Android 12+ HIDE_OVERLAY_WINDOWS tapjacking defense. Screenshots and recordings are blocked, and Recent Apps shows a theme-matched privacy card.</p></details>
+      <details data-faq="privacy"><summary>Is PasswordManager open source and auditable?</summary><p>Yes. PasswordManager is free and open source under Apache-2.0 on GitHub. You can read the source and rebuild the APK from the published tree.</p></details>
+      <details data-faq="backup"><summary>How do encrypted backups and migration work without the cloud?</summary><p>Export a standalone encrypted backup to local storage or USB, then restore on a new phone, including during first-launch setup. You can also import Bitwarden JSON, KeePass KDBX, AliasVault archives, and CSV files.</p></details>
+      <details data-faq="backup"><summary>What happens if I lose my master password?</summary><p>There is no server and no reset link. During setup you receive a 16-character offline recovery key in the form KAMPM-XXXX-XXXX-XXXX-XXXX. A Local Key File can also unlock the vault on the same device.</p></details>
+      <details data-faq="daily"><summary>Where should I download PasswordManager?</summary><p>Download the signed APK from GitHub Releases for Android 7.0 (API 24) through Android 16. Autofill requires Android 8.0+. F-Droid metadata is prepared; store listing follows inclusion review.</p></details>
+    </section>
+
+    <section class="wrap section" id="install">
+      <h2>Move your vault offline today.</h2>
+      <p class="lead">Free under Apache-2.0. Download the signed standalone APK and verify it with SHA-256 below.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Kam3leoN/PasswordManager/releases/download/v1.9.0/PasswordManager-1.9.0.apk">Download APK (v1.9.0)</a>
+        <button class="btn" type="button" id="qrBtn2">Show QR</button>
+      </div>
+      <p class="muted">APK SHA-256 (v1.9.0)</p>
+      <p><code id="sha">bff0168cc9eb4167bad9a567c442a6a9a6c804b26daa6667c710345897af7523</code></p>
+      <button class="btn" type="button" id="copySha">Copy SHA-256</button>
+      <p class="muted">Android 7.0–16 · ARM64 / ARMv7 / x86_64 · 15.3 MB · com.kam.kampm</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>PasswordManager</strong>
+        <p>Independently maintained by Kam3leoN · Cédric MALZAT. Zero analytics trackers in the app or on this website.</p>
+        <p>com.kam.kampm · v1.9.0 · © 2026</p>
+      </div>
+      <nav aria-label="Page sections">
+        <p><a href="#features">Features</a></p>
+        <p><a href="#offline">Why Offline</a></p>
+        <p><a href="#security">Security</a></p>
+        <p><a href="#faq">FAQ</a></p>
+      </nav>
+      <nav aria-label="External resources">
+        <p><a href="https://github.com/Kam3leoN/PasswordManager">GitHub Source</a></p>
+        <p><a href="https://github.com/Kam3leoN/PasswordManager/releases">Release Notes</a></p>
+        <p><a href="https://github.com/Kam3leoN/PasswordManager/issues">Issues</a></p>
+        <p><a href="https://github.com/sponsors/Kam3leoN">GitHub Sponsors</a></p>
+        <p><a href="https://github.com/Kam3leoN/PasswordManager/blob/master/LICENSE">Apache-2.0 License</a></p>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="qrDialog">
+    <h2>Install on Android</h2>
+    <p>Scan with your phone camera</p>
+    <img src="apk-qr.svg" alt="QR code for the PasswordManager 1.9.0 APK" width="240" height="240">
+    <p><button class="btn" type="button" id="qrClose">Close</button></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

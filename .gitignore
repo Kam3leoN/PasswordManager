@@ -27,6 +27,12 @@ key.properties
 # Generated build reports
 report.html
 *.html
+!website/
+!website/**/*.html
 
 # Internal planning documents
 nextplan.md
+
+# Vercel local project metadata
+.vercel
+website/.vercel

@@ -15,6 +15,7 @@
   </p>
 
   <p>
+    <a href="https://passwordmanager-nine-iota.vercel.app/">Website</a> •
     <a href="#features">Features</a> •
     <a href="#app-showcase">Showcase</a> •
     <a href="#architecture">Architecture</a> •
@@ -256,7 +257,7 @@ graph TB
 
 ### Installation
 
-Install the APK from [GitHub Releases](https://github.com/Kam3leoN/PasswordManager/releases) or build it from source. F-Droid metadata lives in `fdroid/com.kam.kampm.yml`; store listing follows F-Droid inclusion review.
+Install the APK from [GitHub Releases](https://github.com/Kam3leoN/PasswordManager/releases) or build it from source. Project website: [passwordmanager-nine-iota.vercel.app](https://passwordmanager-nine-iota.vercel.app/). F-Droid metadata lives in `fdroid/com.kam.kampm.yml`; store listing follows F-Droid inclusion review.
 
 ### Prerequisites
 

@@ -50,6 +50,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import com.kam.kampm.ui.components.PasswordManagerLogo
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -242,12 +243,19 @@ fun AuthScreen(
                         },
                         label = "lockToShield"
                     ) { success ->
-                        Icon(
-                            imageVector = if (success) Icons.Default.Shield else Icons.Default.Lock,
-                            contentDescription = if (success) tr("Unlocked") else tr("Locked"),
-                            modifier = Modifier.size(40.dp),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
+                        if (success) {
+                            Icon(
+                                imageVector = Icons.Default.Shield,
+                                contentDescription = tr("Unlocked"),
+                                modifier = Modifier.size(40.dp),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        } else {
+                            PasswordManagerLogo(
+                                contentDescription = tr("Locked"),
+                                modifier = Modifier.size(40.dp)
+                            )
+                        }
                     }
                 }
             }

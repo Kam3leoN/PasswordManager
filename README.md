@@ -1,10 +1,6 @@
 <div align="center">
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
-    <img src="assets/logo.png" alt="PasswordManager Logo" width="130" height="130">
-  </picture>
+  <img src="assets/logo.svg" alt="PasswordManager Logo" width="130" height="130">
 
   <h1>PasswordManager</h1>
 
@@ -270,17 +266,17 @@ Install the APK from [GitHub Releases](https://github.com/Kam3leoN/PasswordManag
 
 ### Building the Project
 
-Clone the repository and build the debug APK using Gradle:
+Clone the repository and build the release APK using Gradle. Release signing reads `key.properties` at the repository root (gitignored): `storeFile`, `storePassword`, `keyAlias`, `keyPassword`.
 
 ```bash
 # Compile and run unit tests
 ./gradlew test
 
-# Build debug APK
-./gradlew assembleDebug
+# Build signed release APK (R8 minify + shrink)
+./gradlew assembleRelease
 ```
 
-The output APK will be generated at: `app/build/outputs/apk/debug/app-debug.apk`.
+The output APK is `app/build/outputs/apk/release/app-release.apk`.
 
 ### Installing on Device
 
@@ -375,6 +371,8 @@ Release APKs are signed with the maintainer key. Print the certificate with:
 ```bash
 apksigner verify --print-certs <apk-file>
 ```
+
+Certificate SHA-256: `8ec574331332686eb295c40855fc1f97a4ad63be2aa6007eba3e0309fb779ec3`
 
 Package name: `com.kam.kampm`.
 

@@ -108,4 +108,4 @@ sequenceDiagram
 
 ## 5. APK Signature Verification
 
-Release APKs are signed with the maintainer key. Verify with `apksigner verify --print-certs`. Package name: `com.kam.kampm`.
+Release APKs are signed with the maintainer key. Verify with `apksigner verify --print-certs`. Certificate SHA-256: `8ec574331332686eb295c40855fc1f97a4ad63be2aa6007eba3e0309fb779ec3`. Package name: `com.kam.kampm`.

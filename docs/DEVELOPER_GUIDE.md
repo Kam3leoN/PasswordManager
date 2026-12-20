@@ -74,7 +74,7 @@ Key unit test suites in `app/src/test/java/com/kam/kampm/`:
 
 Output locations:
 - Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
-- Release APK: `app/build/outputs/apk/release/app-release-unsigned.apk` (~2.8 MB)
+- Release APK: `app/build/outputs/apk/release/app-release.apk` (signed when `key.properties` is present)
 
 ### 3.3 Release Verification Checklist
 Before tagging any release or pre-release:

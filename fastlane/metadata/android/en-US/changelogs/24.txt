@@ -1,0 +1,6 @@
+v1.9.0
+- SQLCipher full-database encryption
+- Encrypted titles, usernames, URLs, categories, and passkey labels
+- Argon2id for new master passwords, backups, and recovery
+- Recovery keys issued as KAMPM-XXXX-XXXX-XXXX-XXXX
+- Local non-secret audit log

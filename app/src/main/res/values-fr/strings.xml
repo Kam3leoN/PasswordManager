@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PasswordManager</string>
+    <string name="passkey_provider_subtitle" formatted="false">Mots de passe et passkeys 100 % hors ligne, stockés dans PasswordManager</string>
+    <string name="autofill_key_cd">Clé PasswordManager</string>
+    <string name="autofill_vault_cd">Coffre PasswordManager</string>
+    <string name="autofill_suggest_password">Suggérer un mot de passe fort</string>
+    <string name="autofill_suggest_password_cd">Suggérer un mot de passe fort</string>
+    <string name="autofill_generate_save">Générer et enregistrer dans PasswordManager</string>
+    <string name="autofill_search_subtitle">Choisir ou rechercher les mots de passe enregistrés</string>
+</resources>

@@ -1,0 +1,1 @@
+Offline Android password, passkey, API key and 2FA manager.

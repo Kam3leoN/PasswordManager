@@ -1,0 +1,26 @@
+Categories:
+  - Security
+License: Apache-2.0
+AuthorName: Kam3leoN
+WebSite: https://github.com/Kam3leoN/PasswordManager
+SourceCode: https://github.com/Kam3leoN/PasswordManager
+IssueTracker: https://github.com/Kam3leoN/PasswordManager/issues
+Changelog: https://github.com/Kam3leoN/PasswordManager/releases
+
+AutoName: PasswordManager
+
+RepoType: git
+Repo: https://github.com/Kam3leoN/PasswordManager.git
+
+Builds:
+  - versionName: 1.9.0
+    versionCode: 24
+    commit: v1.9.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.9.0
+CurrentVersionCode: 24

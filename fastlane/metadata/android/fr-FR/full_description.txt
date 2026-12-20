@@ -1,0 +1,8 @@
+PasswordManager est un coffre Android 100 % hors ligne pour mots de passe, passkeys, clés API, notes sécurisées et codes 2FA.
+
+Auteur / mainteneur : Kam3leoN · Cédric MALZAT
+
+- Aucune permission INTERNET ni BLUETOOTH
+- Chiffrement AES-256-GCM via Android Keystore
+- Remplissage automatique Android et passkeys hors ligne (Android 14+)
+- Langue par défaut : anglais ; français disponible dans Réglages

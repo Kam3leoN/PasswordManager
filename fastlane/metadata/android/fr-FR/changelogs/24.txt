@@ -1,0 +1,6 @@
+v1.9.0
+- Chiffrement SQLCipher de toute la base
+- Titres, identifiants, URL, catégories et libellés passkey chiffrés
+- Argon2id pour les nouveaux mots de passe maîtres, sauvegardes et récupération
+- Clés de récupération au format KAMPM-XXXX-XXXX-XXXX-XXXX
+- Journal d’audit local sans secrets

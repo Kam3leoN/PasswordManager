@@ -1,0 +1,116 @@
+package com.kam.kampm.security
+
+import android.util.Base64
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import java.security.SecureRandom
+import javax.crypto.Cipher
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.PBEKeySpec
+import javax.crypto.spec.SecretKeySpec
+
+/**
+ * Handles encrypted database backup serialization and deserialization.
+ * Derives a key from a backup password using PBKDF2 and encrypts/decrypts the JSON payload with AES-256-GCM.
+ */
+class BackupManager {
+
+    companion object {
+        private const val LEGACY_PBKDF2_ITERATIONS = 100_000
+        private const val DEFAULT_PBKDF2_ITERATIONS = 210_000
+        private const val MIN_PBKDF2_ITERATIONS = 10_000
+        private const val MAX_PBKDF2_ITERATIONS = 1_000_000
+        private const val KEY_LENGTH = 256
+        private const val GCM_TAG_LENGTH = 128
+        private const val TRANSFORMATION = "AES/GCM/NoPadding"
+        private const val ALGORITHM = "AES"
+
+        private val SECURE_RANDOM = SecureRandom()
+        private val SHARED_GSON = Gson()
+        val shared: BackupManager by lazy { BackupManager() }
+    }
+
+    /**
+     * Encrypts the given database JSON payload with the provided password.
+     * @return A JSON string containing base64-encoded salt, iv, iterations, and ciphertext.
+     */
+    fun encryptBackup(payloadJson: String, password: String): String {
+        // Generate random 32-byte salt (legacy 16-byte salts still decrypt)
+        val salt = ByteArray(32)
+        SECURE_RANDOM.nextBytes(salt)
+
+        val key = SecretKeySpec(Argon2idKdf.derive(password, salt), ALGORITHM)
+
+        // Generate explicit 12-byte random IV for GCM
+        val iv = ByteArray(12)
+        SECURE_RANDOM.nextBytes(iv)
+        val spec = GCMParameterSpec(GCM_TAG_LENGTH, iv)
+
+        // Setup AES/GCM Cipher
+        val cipher = Cipher.getInstance(TRANSFORMATION)
+        cipher.init(Cipher.ENCRYPT_MODE, key, spec)
+
+        val encryptedBytes = cipher.doFinal(payloadJson.toByteArray(Charsets.UTF_8))
+
+        // Create backup object
+        val backupObj = JsonObject().apply {
+            addProperty("kdf", Argon2idKdf.ALGORITHM_ID)
+            addProperty("iterations", DEFAULT_PBKDF2_ITERATIONS)
+            addProperty("salt", Base64.encodeToString(salt, Base64.NO_WRAP))
+            addProperty("iv", Base64.encodeToString(iv, Base64.NO_WRAP))
+            addProperty("ciphertext", Base64.encodeToString(encryptedBytes, Base64.NO_WRAP))
+        }
+
+        return SHARED_GSON.toJson(backupObj)
+    }
+
+    /**
+     * Decrypts the given encrypted backup JSON with the provided password.
+     * @return The original decrypted JSON payload.
+     */
+    fun decryptBackup(backupJson: String, password: String): String {
+        val backupObj = SHARED_GSON.fromJson(backupJson, JsonObject::class.java)
+            ?: throw IllegalArgumentException("Invalid backup format")
+        
+        val saltBase64 = backupObj.get("salt")?.asString ?: throw IllegalArgumentException("Missing salt")
+        val ivBase64 = backupObj.get("iv")?.asString ?: throw IllegalArgumentException("Missing iv")
+        val ciphertextBase64 = backupObj.get("ciphertext")?.asString ?: throw IllegalArgumentException("Missing ciphertext")
+        val kdf = backupObj.get("kdf")?.asString ?: "pbkdf2"
+        val iterations = backupObj.get("iterations")?.asInt ?: LEGACY_PBKDF2_ITERATIONS
+        if (kdf != Argon2idKdf.ALGORITHM_ID && iterations !in MIN_PBKDF2_ITERATIONS..MAX_PBKDF2_ITERATIONS) {
+            throw IllegalArgumentException("Unsupported PBKDF2 iteration count")
+        }
+
+        val salt = Base64.decode(saltBase64, Base64.NO_WRAP)
+        val iv = Base64.decode(ivBase64, Base64.NO_WRAP)
+        val ciphertext = Base64.decode(ciphertextBase64, Base64.NO_WRAP)
+
+        val key = if (kdf == Argon2idKdf.ALGORITHM_ID) {
+            SecretKeySpec(Argon2idKdf.derive(password, salt), ALGORITHM)
+        } else {
+            deriveKey(password, salt, iterations)
+        }
+
+        // Setup AES/GCM Cipher
+        val cipher = Cipher.getInstance(TRANSFORMATION)
+        val spec = GCMParameterSpec(GCM_TAG_LENGTH, iv)
+        cipher.init(Cipher.DECRYPT_MODE, key, spec)
+
+        val decryptedBytes = cipher.doFinal(ciphertext)
+        return String(decryptedBytes, Charsets.UTF_8)
+    }
+
+    private fun deriveKey(password: String, salt: ByteArray, iterations: Int): SecretKeySpec {
+        val chars = password.toCharArray()
+        val spec = PBEKeySpec(chars, salt, iterations, KEY_LENGTH)
+        return try {
+            val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+            val keyBytes = factory.generateSecret(spec).encoded
+            SecretKeySpec(keyBytes, ALGORITHM)
+        } finally {
+            spec.clearPassword()
+            chars.fill('\u0000')
+        }
+    }
+}

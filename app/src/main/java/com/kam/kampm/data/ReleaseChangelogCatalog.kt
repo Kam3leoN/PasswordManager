@@ -1,0 +1,188 @@
+package com.kam.kampm.data
+
+import androidx.compose.runtime.Immutable
+
+enum class ReleaseHighlightIcon {
+    AUTOFILL,
+    PASSKEY,
+    IMPORT_BACKUP,
+    SECURITY,
+    DRAG_ORDER,
+    UPDATES
+}
+
+@Immutable
+data class ReleaseHighlight(
+    val title: String,
+    val description: String,
+    val icon: ReleaseHighlightIcon
+)
+
+@Immutable
+data class ReleaseNoteEntry(
+    val versionName: String,
+    val minVersionCode: Int,
+    val headline: String,
+    val highlights: List<ReleaseHighlight>
+)
+
+/**
+ * 100% offline embedded changelog catalog and zero-permission external update channel links.
+ */
+object ReleaseChangelogCatalog {
+
+    const val GITHUB_RELEASES_URL = "https://github.com/Kam3leoN/PasswordManager/releases"
+    const val FDROID_URL = "https://f-droid.org/packages/com.kam.kampm/"
+    const val OBTAINIUM_DEEPLINK_URL = "obtainium://add/https://github.com/Kam3leoN/PasswordManager"
+    const val OBTAINIUM_FALLBACK_URL = "https://github.com/ImranR98/Obtainium"
+    const val GITHUB_SPONSORS_URL = "https://github.com/sponsors/Kam3leoN"
+    /** Set a public Buy Me a Coffee URL here to show the Settings row. */
+    const val BUY_ME_A_COFFEE_URL = ""
+
+    fun hasPublicReleaseChannel(): Boolean = GITHUB_RELEASES_URL.isNotBlank()
+
+    val RELEASES: List<ReleaseNoteEntry> = listOf(
+        ReleaseNoteEntry(
+            versionName = "1.9.0",
+            minVersionCode = 24,
+            headline = "v1.9.0 — SQLCipher vault, Argon2id, encrypted metadata, KAMPM recovery keys",
+            highlights = listOf(
+                ReleaseHighlight(
+                    title = "SQLCipher + encrypted metadata",
+                    description = "The local vault database is encrypted with SQLCipher, and titles, usernames, URLs, and category names are encrypted with AES-256-GCM.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                ),
+                ReleaseHighlight(
+                    title = "Argon2id and KAMPM recovery keys",
+                    description = "New master passwords, backups, and recovery keys use Argon2id. Recovery keys are issued as KAMPM-XXXX-XXXX-XXXX-XXXX.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                )
+            )
+        ),
+        ReleaseNoteEntry(
+            versionName = "1.8.0-beta.2",
+            minVersionCode = 23,
+            headline = "v1.8.0-beta.2 — Direct KeePass .kdbx Import, AliasVault Import, Printable PDF Backup, App Trust Guard & UI Polish",
+            highlights = listOf(
+                ReleaseHighlight(
+                    title = "Direct Encrypted KeePass (.kdbx) Import (#30)",
+                    description = "Import KDBX 3.1 and 4.x vaults offline using your KeePass password and/or key file—eliminating intermediate plaintext CSV files on flash storage, with Recycle Bin skipping and strict upfront KDF memory/iteration DoS caps.",
+                    icon = ReleaseHighlightIcon.IMPORT_BACKUP
+                ),
+                ReleaseHighlight(
+                    title = "AliasVault Credentials & Passkeys Import (#34)",
+                    description = "Import AliasVault .avux archives (including folders, TOTP codes, and EC P-256 passkeys), FIDO CXF JSON, and AliasVault CSV exports 100% offline with zero extra permissions.",
+                    icon = ReleaseHighlightIcon.PASSKEY
+                ),
+                ReleaseHighlight(
+                    title = "Printable PDF Emergency Backup Sheet (#31)",
+                    description = "Generate a crisp, paginated A4 emergency paper backup (with optional scannable 2FA QR codes) using Android's built-in PdfDocument—gated by identity re-verification and explicit plaintext safety reminders.",
+                    icon = ReleaseHighlightIcon.IMPORT_BACKUP
+                ),
+                ReleaseHighlight(
+                    title = "Native App Autofill Phishing Guard",
+                    description = "Only verified browser domains, androidapp:// URLs, and explicitly linked native apps receive automatic 1-tap inline chips; unlinked native apps require reviewing the exact package name (Trust & Link or Fill Once) and can be managed in Settings.",
+                    icon = ReleaseHighlightIcon.AUTOFILL
+                ),
+                ReleaseHighlight(
+                    title = "Generator, Notes & Lock Screen Polish (#28, #36, #37)",
+                    description = "\"Generate Password\" opens the full generator directly, passphrases scale up to 26 words with persisted non-secret settings, Notes aligns Copy on the far right with themed edge-to-edge full-screen system bars, and the Lock Screen adds a one-way \"Screen Privacy Off • Enable\" shield.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                )
+            )
+        ),
+        ReleaseNoteEntry(
+            versionName = "1.8.0-beta.1",
+            minVersionCode = 22,
+            headline = "v1.8.0-beta.1 — Passphrase Generator, Full-Screen Encrypted Notes, Lock Screen Privacy & SPA Autofill Fix",
+            highlights = listOf(
+                ReleaseHighlight(
+                    title = "Advanced Password & Passphrase Generator (#27)",
+                    description = "Generate passwords up to 100 characters or offline EFF-wordlist passphrases (7,776 words), exclude specific/ambiguous characters, choose custom/preset separators & grouping (including None), edit generated passwords/passphrases live with wordlist checks, and view bit-level entropy.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                ),
+                ReleaseHighlight(
+                    title = "Full-Screen Encrypted Notes & Direct Edit (#28)",
+                    description = "Expand notes full-screen with selectable text, monospace mode, incognito keyboard, and a direct Edit (pencil) button right on the Notes card header in Detail screens so edits save in place without losing your scroll position.",
+                    icon = ReleaseHighlightIcon.DRAG_ORDER
+                ),
+                ReleaseHighlight(
+                    title = "Granular Lock Screen Privacy Control (#29)",
+                    description = "When Screen Privacy is switched off in Settings, a new \"Always Protect Lock Screen\" sub-toggle (on by default) keeps lock, setup, and unlock screens protected from screenshots and Recent Apps previews unless explicitly turned off.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                ),
+                ReleaseHighlight(
+                    title = "Autofill SPA & Contacts/URL Input Fixes (#21)",
+                    description = "Ignores CSS/Tailwind-collapsed password inputs during Step 1 on single-page logins (such as Buy Me a Coffee) so Step 2 cleanly offers \"Password • <Site>\", and fixes an Android InputType bitmask collision that falsely treated Website/URL and Date fields (such as in AOSP Contacts) as passwords.",
+                    icon = ReleaseHighlightIcon.AUTOFILL
+                )
+            )
+        ),
+        ReleaseNoteEntry(
+            versionName = "1.7.0",
+            minVersionCode = 21,
+            headline = "v1.7.0 Stable — Material 3 Overhaul, Encrypted Notes, Local Key File, Offline Passkeys & Autofill Polish",
+            highlights = listOf(
+                ReleaseHighlight(
+                    title = "1-Tap Vault Lock, Theme-Matched Splash & Recent Apps",
+                    description = "Lock your vault instantly from the Home top bar (#24), get a theme-matched Recent Apps privacy card and startup splash (pure black + white logo in Dark mode #25, crisp white + black logo in Light mode #26), plus a Settings toggle to disable the startup splash animation.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                ),
+                ReleaseHighlight(
+                    title = "Encrypted Notes at Rest & 210k PBKDF2 Hardening",
+                    description = "Password and API Key notes are encrypted individually with AES-256-GCM (Room v8), vault audits use a zero-plaintext ephemeral HMAC cache, and auth hashing uses 210,000 PBKDF2 iterations.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                ),
+                ReleaseHighlight(
+                    title = "Local Key File Unlock & Verify Diagnostics",
+                    description = "Unlock without keyboard typing via an extensionless 512-bit printable UTF-8 \"passwordmanager\" key file or existing local file (e.g. KeePassDX .keyx), with a non-lockout Verify Key File tool in Settings.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                ),
+                ReleaseHighlight(
+                    title = "Autofill Update Prompts, Save Exceptions & 6-Box 2FA Polish",
+                    description = "Prompts to update changed PINs/passwords on new-PIN screens (with Biometric, Master Password, or Key File confirmation), adds per-site Save Prompt Exceptions, per-box 2FA digit filling, and reliable \"Password • <Site>\" Step-2 chips.",
+                    icon = ReleaseHighlightIcon.AUTOFILL
+                ),
+                ReleaseHighlight(
+                    title = "\"Use Master Password\" Backup Export & Smooth Transitions",
+                    description = "Verify your Master Password once to encrypt backups faster, import Bitwarden JSON passkeys with post-import cleanup prompts, and enjoy flicker-free Material 3 transitions and What's New scrolling.",
+                    icon = ReleaseHighlightIcon.IMPORT_BACKUP
+                )
+            )
+        ),
+        ReleaseNoteEntry(
+            versionName = "1.6.1",
+            minVersionCode = 11,
+            headline = "1-Tap Inline Password Generation & Platform Hardening",
+            highlights = listOf(
+                ReleaseHighlight(
+                    title = "Instant In-Form Password Generator",
+                    description = "Generate and re-roll strong random passwords directly inside Add/Edit Password forms.",
+                    icon = ReleaseHighlightIcon.SECURITY
+                ),
+                ReleaseHighlight(
+                    title = "Prefix-Agnostic Recovery & CameraX Fix",
+                    description = "Flexible recovery key verification, detail category badges, and CameraX QR stride compatibility.",
+                    icon = ReleaseHighlightIcon.IMPORT_BACKUP
+                )
+            )
+        ),
+        ReleaseNoteEntry(
+            versionName = "1.6.0",
+            minVersionCode = 10,
+            headline = "Fast-Path Vault Startup, Presets & Custom Icons",
+            highlights = listOf(
+                ReleaseHighlight(
+                    title = "Instant Vault Rendering & Folder Presets",
+                    description = "Sub-15ms vault unlocking with session decryption caching, curated folder presets, and custom entry icons.",
+                    icon = ReleaseHighlightIcon.DRAG_ORDER
+                )
+            )
+        )
+    )
+
+    fun latestRelease(): ReleaseNoteEntry = RELEASES.first()
+
+    fun historicalReleases(): List<ReleaseNoteEntry> = RELEASES.drop(1)
+}
+

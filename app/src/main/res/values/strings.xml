@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">PasswordManager</string>
+    <string name="passkey_provider_subtitle" formatted="false">100% offline Passwords &amp; Passkeys stored in PasswordManager</string>
+    <string name="autofill_key_cd">PasswordManager key</string>
+    <string name="autofill_vault_cd">PasswordManager vault</string>
+    <string name="autofill_suggest_password">Suggest strong password</string>
+    <string name="autofill_suggest_password_cd">Suggest Strong Password</string>
+    <string name="autofill_generate_save">Generate &amp; save to PasswordManager</string>
+    <string name="autofill_search_subtitle">Choose or search saved passwords</string>
+</resources>
